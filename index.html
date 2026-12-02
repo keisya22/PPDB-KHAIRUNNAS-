@@ -1,8 +1,12 @@
+html
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="format-detection" content="telephone=no">
     <title>PPDB Periode XI (2027) - RBQ Khairunnas Binjai</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -18,17 +22,18 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
                         serif: ['"Amiri"', 'serif'],
                     },
                     colors: {
                         rbq: {
                             logo: '#2b8696',
+                            teal: '#1e7e8c',
                             dark: '#0b4f57',
                             primary: '#0f766e',
                             light: '#14b8a6',
                             soft: '#f0fdfa',
-                            gold: '#f5b915',
+                            gold: '#f5b800',
                             yellow: '#fbbf24',
                             red: '#d93829'
                         }
@@ -39,51 +44,93 @@
     </script>
 
     <style>
-        /* Custom Islamic Geometric Pattern Background */
-        .bg-islamic-pattern {
-            background-color: #0b4f57;
-            background-image: radial-gradient(#14b8a6 0.75px, transparent 0.75px), radial-gradient(#14b8a6 0.75px, #0b4f57 0.75px);
-            background-size: 30px 30px;
-            background-position: 0 0, 15px 15px;
-            background-attachment: fixed;
+        /* iOS Safari Compatibility & Smooth Touch Fixes */
+        html, body {
+            min-height: 100dvh;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-overflow-scrolling: touch;
         }
-        .text-outline-white {
-            text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+
+        /* Mencegah auto-zoom di Safari iOS saat input diklik (Wajib >= 16px) */
+        input, select, textarea {
+            font-size: 16px !important;
+            -webkit-appearance: none;
+            appearance: none;
+            border-radius: 0.75rem;
         }
-        /* Custom Dashed Path Effect */
-        .route-line {
-            background-image: linear-gradient(to right, #0f766e 50%, rgba(255,255,255,0) 0%);
-            background-position: bottom;
-            background-size: 16px 3px;
-            background-repeat: repeat-x;
+
+        /* Custom Arrow untuk Select di iOS Safari */
+        select.ios-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230f766e' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.1rem;
+            padding-right: 2.75rem;
+        }
+
+        /* Smooth Scroll Container di Modal iOS */
+        .ios-scroll {
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+        }
+
+        /* Button active state untuk layar sentuh iPhone/iPad */
+        button, a {
+            touch-action: manipulation;
+            cursor: pointer;
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-rbq-primary selection:text-white">
 
+    <!-- TEMPLATE SVG LOGO FALLBACK (Otomatis muncul jika gambar ibb.co.com diblokir ISP/Safari iOS) -->
+    <template id="rbq-svg-fallback">
+        <svg viewBox="0 0 200 200" class="w-full h-full rounded-full" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="98" fill="#2b8696" stroke="#ffffff" stroke-width="4"/>
+            <defs>
+                <path id="textArcTop" d="M 32,102 A 68,68 0 1,1 168,102" />
+            </defs>
+            <text fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="800" letter-spacing="2.2">
+                <textPath href="#textArcTop" startOffset="50%" text-anchor="middle">RUMAH BELAJAR AL-QUR'AN</textPath>
+            </text>
+            <!-- Atap Rumah -->
+            <path d="M 55,95 L 100,56 L 145,95 L 136,95 L 100,65 L 64,95 Z" fill="#ffffff"/>
+            <!-- Kaligrafi Kufi Geometris Khairunnas -->
+            <g transform="translate(100, 106) rotate(45) translate(-26, -26)" fill="#ffffff">
+                <rect x="0" y="0" width="52" height="52" rx="4" fill="none" stroke="#ffffff" stroke-width="5"/>
+                <path d="M 10,14 H 42 M 10,26 H 32 M 10,38 H 42 M 26,14 V 38" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="38" cy="26" r="3.5" fill="#ffffff"/>
+            </g>
+            <circle cx="100" cy="147" r="3.5" fill="#ffffff"/>
+            <circle cx="108" cy="142" r="3" fill="#ffffff"/>
+            <text x="100" y="172" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" letter-spacing="2.5" text-anchor="middle">KHAIRUNNAS</text>
+        </svg>
+    </template>
+
     <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-rbq-gold text-slate-900 text-xs sm:text-sm font-bold py-2 px-4 text-center shadow-sm">
+    <div class="bg-rbq-gold text-slate-900 text-xs sm:text-sm font-bold py-2.5 px-4 text-center shadow-sm">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
-            <span class="bg-slate-900 text-rbq-yellow px-2 py-0.5 rounded-full text-[11px] uppercase tracking-wider">Info PPDB</span>
+            <span class="bg-slate-900 text-rbq-yellow px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider">Info PPDB</span>
             <span>Pendaftaran Periode XI (2027) Dibuka: <strong>01 – 30 Desember 2026</strong> • Kuota Terbatas!</span>
-            <a href="#form-pendaftaran" class="underline hover:text-rbq-dark ml-1">Daftar Sekarang &rarr;</a>
+            <a href="#form-pendaftaran" class="underline hover:text-rbq-dark ml-1 font-extrabold">Daftar Sekarang &rarr;</a>
         </div>
     </div>
 
     <!-- NAVBAR -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-teal-100 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo (Official Image Logo) -->
-            <a href="#" class="flex items-center gap-3.5 group">
-                <div class="w-14 h-14 rounded-full p-0.5 bg-white shadow-md shadow-teal-900/15 group-hover:scale-105 transition-transform shrink-0 overflow-hidden border border-teal-100">
+            <!-- Brand Logo with iOS SVG Fallback -->
+            <a href="#beranda" class="flex items-center gap-3 group">
+                <div class="logo-container w-13 h-13 sm:w-14 sm:h-14 rounded-full p-0.5 bg-white shadow-md border border-teal-100 shrink-0 overflow-hidden flex items-center justify-center" style="width: 54px; height: 54px;">
                     <img src="https://i.ibb.co.com/DDNcpBjV/20260117-114054-0000.png" 
                          alt="Logo Resmi RBQ Khairunnas Binjai" 
                          class="w-full h-full object-cover rounded-full"
-                         onerror="this.onerror=null;this.src='https://placehold.co/120x120/2b8696/ffffff?text=RBQ';">
+                         onerror="replaceWithSvgLogo(this)">
                 </div>
                 <div>
-                    <span class="text-[11px] font-extrabold tracking-widest uppercase text-rbq-logo block">Rumah Belajar Al-Qur'an</span>
-                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">RBQ KHAIRUNNAS <span class="text-rbq-logo">BINJAI</span></h1>
+                    <span class="text-[10px] sm:text-[11px] font-extrabold tracking-widest uppercase text-rbq-logo block">Rumah Belajar Al-Qur'an</span>
+                    <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">RBQ KHAIRUNNAS <span class="text-rbq-logo">BINJAI</span></h1>
                 </div>
             </a>
 
@@ -93,7 +140,7 @@
                 <a href="#program" class="hover:text-rbq-primary transition-colors">Program Belajar</a>
                 <a href="#lokasi" class="hover:text-rbq-primary transition-colors">4 Lokasi Cabang</a>
                 <a href="#kontak" class="hover:text-rbq-primary transition-colors">Kontak</a>
-                <a href="#form-pendaftaran" class="bg-rbq-primary hover:bg-rbq-dark text-white px-5 py-2.5 rounded-xl shadow-md shadow-teal-700/20 transition-all flex items-center gap-2">
+                <a href="#form-pendaftaran" class="bg-rbq-primary hover:bg-rbq-dark text-white px-5 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2">
                     <i class="fa-solid fa-pen-to-square"></i>
                     <span>Daftar Online</span>
                 </a>
@@ -101,7 +148,7 @@
 
             <!-- Mobile Action Button -->
             <div class="md:hidden">
-                <a href="#form-pendaftaran" class="bg-rbq-primary text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5">
+                <a href="#form-pendaftaran" class="bg-rbq-primary active:bg-rbq-dark text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow flex items-center gap-1.5">
                     <i class="fa-solid fa-pen-to-square"></i> Daftar
                 </a>
             </div>
@@ -109,10 +156,10 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-rbq-dark via-rbq-primary to-teal-800 text-white pt-10 pb-20 lg:py-20">
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-b from-rbq-dark via-rbq-teal to-teal-800 text-white pt-10 pb-16 lg:py-20">
         <!-- Decorative Swooshes matching brochure -->
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-rbq-yellow/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 right-0 w-96 h-96 bg-teal-400/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-24 -left-24 w-80 h-80 bg-rbq-yellow/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-teal-400/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid lg:grid-cols-12 gap-10 items-center">
@@ -121,23 +168,23 @@
                 <div class="lg:col-span-7 text-center lg:text-left">
                     <!-- Official Logo & Period Badge Row -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-6">
-                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-1 shadow-2xl shadow-slate-950/40 shrink-0 ring-4 ring-rbq-gold overflow-hidden">
+                        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white p-1 shadow-2xl shrink-0 ring-4 ring-rbq-gold overflow-hidden flex items-center justify-center">
                             <img src="https://i.ibb.co.com/DDNcpBjV/20260117-114054-0000.png" 
                                  alt="Logo RBQ Khairunnas Binjai" 
                                  class="w-full h-full object-cover rounded-full"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/200x200/2b8696/ffffff?text=RBQ';">
+                                 onerror="replaceWithSvgLogo(this)">
                         </div>
                         <div class="text-center sm:text-left">
                             <div class="inline-flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
                                 <span class="bg-rbq-gold text-slate-900 font-extrabold text-xs sm:text-sm px-3.5 py-1 rounded-lg shadow-md uppercase tracking-wide">
                                     <i class="fa-solid fa-bullhorn mr-1"></i> PERIODE XI • 2027
                                 </span>
-                                <span class="bg-white/15 backdrop-blur-sm border border-white/25 text-teal-50 text-xs sm:text-sm font-semibold px-3 py-1 rounded-lg">
+                                <span class="bg-white/15 border border-white/25 text-teal-50 text-xs sm:text-sm font-semibold px-3 py-1 rounded-lg">
                                     Resmi Dibuka!
                                 </span>
                             </div>
                             <p class="text-xs sm:text-sm font-bold text-teal-200 tracking-wide uppercase">
-                                PPDB RBQ KHAIRUNNAS BINJAI PERIODE XI (2027) RESMI DIBUKA!
+                                PPDB RBQ KHAIRUNNAS BINJAI PERIODE XI (2027)
                             </p>
                         </div>
                     </div>
@@ -152,24 +199,24 @@
                     </div>
 
                     <!-- Hadith Card -->
-                    <div class="my-6 bg-white/10 backdrop-blur-md border-l-4 border-rbq-yellow p-4 sm:p-5 rounded-r-2xl text-left shadow-inner">
+                    <div class="my-6 bg-white/10 border-l-4 border-rbq-yellow p-4 sm:p-5 rounded-r-2xl text-left shadow-inner">
                         <p class="font-serif italic text-base sm:text-lg text-teal-50 leading-relaxed">
                             "Sebaik-baik kalian adalah orang yang belajar Al-Qur'an dan mengajarkannya."
                         </p>
                         <p class="text-xs font-bold text-rbq-yellow mt-1 uppercase tracking-wider">— HR. Bukhari</p>
                     </div>
 
-                    <p class="text-teal-50/90 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                    <p class="text-teal-50/95 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
                         Ingin anak lancar mengaji, hafal Al-Qur'an, dan paham Bahasa Arab, sekaligus Bunda juga ikut memperbaiki bacaan? Yuk, bergabung bersama keluarga besar <strong>Rumah Belajar Al-Qur'an (RBQ) Khairunnas Binjai!</strong> 📖🌱
                     </p>
 
                     <!-- CTA Buttons -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                        <a href="#form-pendaftaran" class="w-full sm:w-auto bg-rbq-yellow hover:bg-amber-400 text-slate-900 font-extrabold px-7 py-4 rounded-2xl shadow-xl shadow-amber-500/20 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5 text-base">
+                        <a href="#form-pendaftaran" class="w-full sm:w-auto bg-rbq-gold hover:bg-amber-400 active:bg-amber-500 text-slate-900 font-extrabold px-7 py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2.5 text-base">
                             <i class="fa-solid fa-file-signature text-lg"></i>
                             <span>Isi Formulir Pendaftaran</span>
                         </a>
-                        <a href="#program" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-base">
+                        <a href="#program" class="w-full sm:w-auto bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold px-6 py-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-base">
                             <i class="fa-solid fa-book-open"></i>
                             <span>Lihat 4 Program Belajar</span>
                         </a>
@@ -178,18 +225,18 @@
 
                 <!-- Right Column: Brochure Summary Highlight Card -->
                 <div class="lg:col-span-5">
-                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-rbq-yellow relative">
+                    <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-rbq-gold relative">
                         <!-- Floating Badge -->
-                        <div class="absolute -top-4 right-6 bg-rose-600 text-white text-xs font-extrabold px-4 py-1.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">
+                        <div class="absolute -top-4 right-6 bg-rbq-red text-white text-xs font-extrabold px-4 py-1.5 rounded-full shadow-lg uppercase tracking-wider">
                             Kuota Terbatas!
                         </div>
 
                         <div class="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
-                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold shrink-0">
                                 <i class="fa-regular fa-calendar-check"></i>
                             </div>
                             <div>
-                                <span class="text-xs font-bold uppercase text-slate-400 block">Jadwal Pendaftaran</span>
+                                <span class="text-xs font-bold uppercase text-slate-400 block">Waktu Pendaftaran</span>
                                 <h3 class="text-lg font-extrabold text-slate-900">01 – 30 Desember 2026</h3>
                             </div>
                         </div>
@@ -220,19 +267,19 @@
                             </div>
                         </div>
 
-                        <!-- Quick WhatsApp Box matching yellow box in brochure -->
+                        <!-- Quick WhatsApp Box (iOS Direct Anchor Links) -->
                         <div class="bg-gradient-to-r from-amber-400 to-rbq-gold p-4 rounded-2xl text-slate-900">
-                            <p class="text-xs font-extrabold uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                                <i class="fa-brands fa-whatsapp text-base"></i> Kontak Cepat Informasi & PPDB:
+                            <p class="text-xs font-extrabold uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Informasi & Pendaftaran (Klik Chat):
                             </p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
-                                <a href="https://wa.me/6283114101625" target="_blank" class="bg-white/90 hover:bg-white px-3 py-2 rounded-xl flex items-center justify-between shadow-sm transition">
+                                <a href="https://wa.me/6283114101625" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-3 py-2.5 rounded-xl flex items-center justify-between shadow-sm transition">
                                     <span>0831-1410-1625</span>
-                                    <span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">PPDB</span>
+                                    <span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-extrabold">PPDB</span>
                                 </a>
-                                <a href="https://wa.me/6281265711035" target="_blank" class="bg-white/90 hover:bg-white px-3 py-2 rounded-xl flex items-center justify-between shadow-sm transition">
+                                <a href="https://wa.me/6281265711035" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 px-3 py-2.5 rounded-xl flex items-center justify-between shadow-sm transition">
                                     <span>0812-6571-1035</span>
-                                    <span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Info 1</span>
+                                    <span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-extrabold">Info 1</span>
                                 </a>
                             </div>
                         </div>
@@ -244,55 +291,52 @@
     </section>
 
     <!-- SECTION: PILIHAN PROGRAM BELAJAR -->
-    <section id="program" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-            <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs px-4 py-1.5 rounded-full uppercase tracking-widest mb-3">
-                Kurikulum & Kelas
+    <section id="program" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block bg-rbq-gold text-slate-900 font-extrabold text-xs px-4 py-1.5 rounded-full uppercase tracking-widest mb-3 shadow-sm">
+                Program Belajar
             </span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
-                Pilihan Program Belajar
+                4 Pilihan Program Belajar
             </h2>
-            <p class="mt-3 text-slate-600 text-base sm:text-lg">
-                Silakan pilih program dan jenjang kelas yang sesuai untuk Putra/Putri maupun Bunda/Remaja Putri. Klik tombol pada kartu untuk langsung memilih program di formulir pendaftaran.
+            <p class="mt-3 text-slate-600 text-base">
+                Pilih program dan jenjang kelas yang sesuai. Tekan tombol <strong>"Pilih & Daftar"</strong> pada kartu program untuk langsung mengisi formulir.
             </p>
         </div>
 
         <!-- 4 Cards Grid matching the brochure -->
-        <div class="grid md:grid-cols-2 gap-8">
+        <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
             
             <!-- PROGRAM 1: TAHSIN TILAWAH ANAK -->
-            <div class="bg-white rounded-3xl border-2 border-teal-600/30 hover:border-rbq-primary shadow-lg hover:shadow-xl transition-all p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group">
+            <div class="bg-white rounded-3xl border-2 border-teal-600/30 hover:border-rbq-primary shadow-md hover:shadow-xl transition-all p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-start justify-between gap-4 mb-5">
+                    <div class="flex items-start justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3.5">
-                            <span class="w-11 h-11 rounded-2xl bg-rbq-primary text-white font-black text-lg flex items-center justify-center shadow-md">
+                            <span class="w-11 h-11 rounded-2xl bg-rbq-teal text-white font-black text-lg flex items-center justify-center shadow-md shrink-0">
                                 1
                             </span>
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-rbq-primary">Program Anak</span>
-                                <h3 class="text-xl font-extrabold text-slate-900">TAHSIN TILAWAH AL-QUR'AN ANAK</h3>
+                                <span class="text-xs font-bold uppercase tracking-wider text-rbq-teal">Program Anak</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">TAHSIN TILAWAH AL-QUR'AN ANAK</h3>
                             </div>
                         </div>
-                        <span class="bg-teal-50 text-rbq-primary border border-teal-200 text-xs font-bold px-3 py-1 rounded-full shrink-0">
-                            Kelas Offline
-                        </span>
                     </div>
 
                     <!-- Schedule Info -->
                     <div class="grid grid-cols-2 gap-3 bg-rbq-soft p-4 rounded-2xl border border-teal-100 mb-6 text-sm">
                         <div>
                             <span class="text-xs text-slate-500 block"><i class="fa-regular fa-calendar mr-1 text-rbq-primary"></i> Hari Belajar</span>
-                            <strong class="text-slate-900">Selasa, Kamis & Sabtu</strong>
+                            <strong class="text-slate-900">Selasa, Kamis dan Sabtu</strong>
                         </div>
                         <div>
                             <span class="text-xs text-slate-500 block"><i class="fa-regular fa-clock mr-1 text-rbq-primary"></i> Waktu</span>
-                            <strong class="text-slate-900">15.00 – 18.00 WIB</strong>
+                            <strong class="text-slate-900">15.00–18.00 WIB</strong>
                         </div>
                     </div>
 
                     <!-- Jenjang Kelas -->
                     <div>
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Jenjang Kelas & Syarat:</h4>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Jenjang Kelas:</h4>
                         <ul class="space-y-2.5 text-sm text-slate-700">
                             <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
                                 <i class="fa-solid fa-circle-check text-rbq-primary mt-0.5"></i>
@@ -304,51 +348,48 @@
                             </li>
                             <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
                                 <i class="fa-solid fa-circle-check text-rbq-primary mt-0.5"></i>
-                                <div><strong class="text-slate-900">Level 3:</strong> Mampu membaca Al-Qur'an walaupun terbata-bata (perbaikan kelancaran & tajwid)</div>
+                                <div><strong class="text-slate-900">Level 3:</strong> Mampu membaca Al-Qur'an walaupun terbata-bata</div>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <button onclick="pilihProgramDariKartu('Tahsin Tilawah Al-Qur\'an Anak')" class="mt-7 w-full bg-rbq-primary hover:bg-rbq-dark text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
-                    <span>Daftar Tahsin Anak</span>
+                <button type="button" onclick="pilihProgramDariKartu('Tahsin Tilawah Al-Qur\'an Anak')" class="mt-7 w-full bg-rbq-teal hover:bg-rbq-dark active:bg-teal-950 text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <span>Pilih & Daftar Tahsin Anak</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
 
             <!-- PROGRAM 2: TAHFIZHUL QUR'AN ANAK -->
-            <div class="bg-white rounded-3xl border-2 border-teal-600/30 hover:border-rbq-primary shadow-lg hover:shadow-xl transition-all p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group">
+            <div class="bg-white rounded-3xl border-2 border-teal-600/30 hover:border-rbq-primary shadow-md hover:shadow-xl transition-all p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-start justify-between gap-4 mb-5">
+                    <div class="flex items-start justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3.5">
-                            <span class="w-11 h-11 rounded-2xl bg-rbq-primary text-white font-black text-lg flex items-center justify-center shadow-md">
+                            <span class="w-11 h-11 rounded-2xl bg-rbq-teal text-white font-black text-lg flex items-center justify-center shadow-md shrink-0">
                                 2
                             </span>
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-rbq-primary">Program Hafalan Anak</span>
-                                <h3 class="text-xl font-extrabold text-slate-900">TAHFIZHUL QUR'AN ANAK</h3>
+                                <span class="text-xs font-bold uppercase tracking-wider text-rbq-teal">Program Hafalan Anak</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">TAHFIZHUL QUR'AN ANAK</h3>
                             </div>
                         </div>
-                        <span class="bg-teal-50 text-rbq-primary border border-teal-200 text-xs font-bold px-3 py-1 rounded-full shrink-0">
-                            Kelas Offline
-                        </span>
                     </div>
 
                     <!-- Schedule Info -->
                     <div class="grid grid-cols-2 gap-3 bg-rbq-soft p-4 rounded-2xl border border-teal-100 mb-6 text-sm">
                         <div>
                             <span class="text-xs text-slate-500 block"><i class="fa-regular fa-calendar mr-1 text-rbq-primary"></i> Hari Belajar</span>
-                            <strong class="text-slate-900">Senin, Rabu & Jumat</strong>
+                            <strong class="text-slate-900">Senin, Rabu dan Jumat</strong>
                         </div>
                         <div>
                             <span class="text-xs text-slate-500 block"><i class="fa-regular fa-clock mr-1 text-rbq-primary"></i> Waktu</span>
-                            <strong class="text-slate-900">15.00 – 18.00 WIB</strong>
+                            <strong class="text-slate-900">15.00–18.00 WIB</strong>
                         </div>
                     </div>
 
                     <!-- Jenjang Kelas -->
                     <div>
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Jenjang Kelas & Syarat Hafalan:</h4>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Jenjang Kelas:</h4>
                         <ul class="space-y-2.5 text-sm text-slate-700">
                             <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
                                 <i class="fa-solid fa-star text-amber-500 mt-0.5"></i>
@@ -356,7 +397,7 @@
                             </li>
                             <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
                                 <i class="fa-solid fa-star text-amber-500 mt-0.5"></i>
-                                <div><strong class="text-slate-900">Level 2:</strong> Wajib hafal QS. Al-Ma'un sampai An-Nashr</div>
+                                <div><strong class="text-slate-900">Level 2:</strong> Wajib hafal QS. Al-Maun sampai An-Nashr</div>
                             </li>
                             <li class="flex items-start gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
                                 <i class="fa-solid fa-star text-amber-500 mt-0.5"></i>
@@ -366,26 +407,26 @@
                     </div>
                 </div>
 
-                <button onclick="pilihProgramDariKartu('Tahfizhul Qur\'an Anak')" class="mt-7 w-full bg-rbq-primary hover:bg-rbq-dark text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
-                    <span>Daftar Tahfizh Anak</span>
+                <button type="button" onclick="pilihProgramDariKartu('Tahfizhul Qur\'an Anak')" class="mt-7 w-full bg-rbq-teal hover:bg-rbq-dark active:bg-teal-950 text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <span>Pilih & Daftar Tahfizh Anak</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
 
             <!-- PROGRAM 3: BAHASA ARAB -->
-            <div class="bg-white rounded-3xl border-2 border-teal-600/30 hover:border-rbq-primary shadow-lg hover:shadow-xl transition-all p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group">
+            <div class="bg-white rounded-3xl border-2 border-teal-600/30 hover:border-rbq-primary shadow-md hover:shadow-xl transition-all p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                     <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3.5">
-                            <span class="w-11 h-11 rounded-2xl bg-rbq-primary text-white font-black text-lg flex items-center justify-center shadow-md">
+                            <span class="w-11 h-11 rounded-2xl bg-rbq-teal text-white font-black text-lg flex items-center justify-center shadow-md shrink-0">
                                 3
                             </span>
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-rbq-primary">Anak & Muslimah</span>
-                                <h3 class="text-xl font-extrabold text-slate-900">BAHASA ARAB</h3>
+                                <span class="text-xs font-bold uppercase tracking-wider text-rbq-teal">Anak & Muslimah</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">BAHASA ARAB</h3>
                             </div>
                         </div>
-                        <span class="bg-rbq-red text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm">
+                        <span class="bg-rbq-red text-white text-xs font-extrabold px-3.5 py-1.5 rounded-lg shadow-sm">
                             Tersedia Kelas Offline & Online
                         </span>
                     </div>
@@ -394,84 +435,84 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-rbq-soft p-4 rounded-2xl border border-teal-100 mb-6 text-sm">
                         <div>
                             <span class="text-xs text-slate-500 block"><i class="fa-regular fa-calendar mr-1 text-rbq-primary"></i> Hari Belajar</span>
-                            <strong class="text-slate-900">Senin & Rabu</strong>
+                            <strong class="text-slate-900">Senin dan Rabu</strong>
                         </div>
                         <div>
                             <span class="text-xs text-slate-500 block"><i class="fa-regular fa-clock mr-1 text-rbq-primary"></i> Waktu</span>
-                            <strong class="text-slate-900">16.30 – 18.00 WIB</strong>
+                            <strong class="text-slate-900">16.30–18.00 WIB</strong>
                         </div>
                         <div>
-                            <span class="text-xs text-slate-500 block"><i class="fa-solid fa-location-dot mr-1 text-rose-600"></i> Lokasi Offline</span>
-                            <strong class="text-slate-900">Cabang Simpang Awas</strong>
+                            <span class="text-xs text-slate-500 block"><i class="fa-solid fa-location-dot mr-1 text-rbq-red"></i> Lokasi Belajar</span>
+                            <strong class="text-slate-900">RBQ Simpang Awas</strong>
                         </div>
                     </div>
 
                     <!-- Program Kelas -->
                     <div>
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Kategori Program Kelas:</h4>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Program Kelas:</h4>
                         <ul class="space-y-2.5 text-sm text-slate-700">
                             <li class="flex items-start gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
-                                <i class="fa-solid fa-language text-rbq-primary text-base mt-0.5"></i>
-                                <div><strong class="text-slate-900">Kelas Anak:</strong> Usia 6 – 15 tahun</div>
+                                <i class="fa-solid fa-child text-rbq-primary text-base mt-0.5"></i>
+                                <div><strong class="text-slate-900">Anak:</strong> Usia 6–15 tahun</div>
                             </li>
                             <li class="flex items-start gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
                                 <i class="fa-solid fa-user-check text-rbq-primary text-base mt-0.5"></i>
-                                <div><strong class="text-slate-900">Kelas Muslimah:</strong> Minimal berusia 16 tahun (Remaja Putri & Dewasa)</div>
+                                <div><strong class="text-slate-900">Muslimah:</strong> Minimal berusia 16 tahun</div>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <button onclick="pilihProgramDariKartu('Bahasa Arab (Anak & Muslimah)')" class="mt-7 w-full bg-rbq-primary hover:bg-rbq-dark text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
-                    <span>Daftar Bahasa Arab</span>
+                <button type="button" onclick="pilihProgramDariKartu('Bahasa Arab (Anak & Muslimah)')" class="mt-7 w-full bg-rbq-teal hover:bg-rbq-dark active:bg-teal-950 text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <span>Pilih & Daftar Bahasa Arab</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
 
             <!-- PROGRAM 4: TAHSIN TILAWAH DEWASA -->
-            <div class="bg-white rounded-3xl border-2 border-teal-600/30 hover:border-rbq-primary shadow-lg hover:shadow-xl transition-all p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group">
+            <div class="bg-white rounded-3xl border-2 border-teal-600/30 hover:border-rbq-primary shadow-md hover:shadow-xl transition-all p-6 sm:p-8 flex flex-col justify-between">
                 <div>
                     <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
                         <div class="flex items-center gap-3.5">
-                            <span class="w-11 h-11 rounded-2xl bg-rbq-primary text-white font-black text-lg flex items-center justify-center shadow-md">
+                            <span class="w-11 h-11 rounded-2xl bg-rbq-teal text-white font-black text-lg flex items-center justify-center shadow-md shrink-0">
                                 4
                             </span>
                             <div>
-                                <span class="text-xs font-bold uppercase tracking-wider text-rbq-primary">Khusus Putri & Bunda</span>
-                                <h3 class="text-xl font-extrabold text-slate-900">TAHSIN TILAWAH AL-QUR'AN DEWASA</h3>
+                                <span class="text-xs font-bold uppercase tracking-wider text-rbq-teal">Remaja Putri & Wanita Dewasa</span>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">TAHSIN TILAWAH AL-QUR'AN DEWASA</h3>
                             </div>
                         </div>
-                        <span class="bg-rbq-red text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm">
+                        <span class="bg-rbq-red text-white text-xs font-extrabold px-3.5 py-1.5 rounded-lg shadow-sm">
                             Tersedia Kelas Offline & Online
                         </span>
                     </div>
 
                     <!-- Highlight Info -->
                     <div class="bg-rbq-soft p-4 rounded-2xl border border-teal-100 mb-6 text-sm text-slate-700 flex items-center gap-3">
-                        <i class="fa-solid fa-mosque text-2xl text-rbq-primary"></i>
+                        <i class="fa-solid fa-book-quran text-2xl text-rbq-primary shrink-0"></i>
                         <p class="text-xs sm:text-sm leading-relaxed">
-                            Program khusus perbaikan bacaan Al-Qur'an (Makharijul Huruf & Tajwid) bagi Remaja Putri dan Bunda/Wanita Dewasa dengan pilihan kelas tatap muka maupun daring.
+                            Program khusus perbaikan bacaan Al-Qur'an (Makharijul Huruf & Tajwid) untuk Remaja Putri dan Bunda/Wanita Dewasa. Tersedia pilihan kelas Offline maupun Online.
                         </p>
                     </div>
 
                     <!-- Program Kelas -->
                     <div>
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Pilihan Program Kelas:</h4>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Program Kelas:</h4>
                         <ul class="space-y-2.5 text-sm text-slate-700">
                             <li class="flex items-start gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
                                 <i class="fa-solid fa-seedling text-rbq-primary text-base mt-0.5"></i>
-                                <div><strong class="text-slate-900">Tahsin Remaja Putri</strong> (Pelajar / Mahasiswi / Pemudi)</div>
+                                <div><strong class="text-slate-900">Tahsin Remaja Putri</strong></div>
                             </li>
                             <li class="flex items-start gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
                                 <i class="fa-solid fa-heart text-rbq-primary text-base mt-0.5"></i>
-                                <div><strong class="text-slate-900">Tahsin Wanita Dewasa</strong> (Bunda / Ibu Rumah Tangga / Umum)</div>
+                                <div><strong class="text-slate-900">Tahsin Wanita Dewasa</strong></div>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <button onclick="pilihProgramDariKartu('Tahsin Tilawah Al-Qur\'an Dewasa')" class="mt-7 w-full bg-rbq-primary hover:bg-rbq-dark text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
-                    <span>Daftar Tahsin Dewasa</span>
+                <button type="button" onclick="pilihProgramDariKartu('Tahsin Tilawah Al-Qur\'an Dewasa')" class="mt-7 w-full bg-rbq-teal hover:bg-rbq-dark active:bg-teal-950 text-white font-bold py-3.5 px-5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <span>Pilih & Daftar Tahsin Dewasa</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
@@ -480,28 +521,28 @@
     </section>
 
     <!-- SECTION: 4 LOKASI CABANG BELAJAR DI BINJAI -->
-    <section id="lokasi" class="py-16 sm:py-20 bg-rbq-soft border-y border-teal-100">
+    <section id="lokasi" class="py-14 sm:py-20 bg-rbq-soft border-y border-teal-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <div class="inline-flex items-center gap-2 bg-rbq-primary text-white font-extrabold text-xs px-4 py-1.5 rounded-full uppercase tracking-widest mb-3 shadow-sm">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 bg-rbq-teal text-white font-extrabold text-xs px-4 py-1.5 rounded-full uppercase tracking-widest mb-3 shadow-sm">
                     <i class="fa-solid fa-location-dot text-rbq-yellow"></i> Lokasi Belajar
                 </div>
                 <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
-                    4 Cabang RBQ Khairunnas di Binjai
+                    4 Lokasi Cabang Belajar di Binjai
                 </h2>
                 <p class="mt-2 text-slate-600">
-                    Pilih lokasi cabang terdekat dari tempat tinggal Anda di Binjai Utara maupun Binjai Timur.
+                    Pilih lokasi cabang terdekat dari tempat tinggal Anda di Binjai Utara atau Binjai Timur.
                 </p>
             </div>
 
             <!-- 4 Location Roadmap Cards -->
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 
                 <!-- Cabang 1: Tepian Sungai (TS) -->
-                <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-100 hover:shadow-xl transition flex flex-col justify-between relative group">
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-100 hover:shadow-xl transition flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="w-10 h-10 rounded-full bg-rbq-primary text-white font-extrabold flex items-center justify-center shadow">
+                            <span class="w-10 h-10 rounded-full bg-rbq-teal text-white font-extrabold flex items-center justify-center shadow">
                                 1
                             </span>
                             <span class="bg-orange-100 text-orange-700 font-extrabold text-xs px-3 py-1 rounded-full">
@@ -511,28 +552,28 @@
                         <h3 class="text-lg font-extrabold text-slate-900 mb-1">
                             RBQ Khairunnas Tepian Sungai (TS)
                         </h3>
-                        <p class="text-xs font-bold text-rbq-primary uppercase tracking-wider mb-3">
+                        <p class="text-xs font-bold text-rbq-teal uppercase tracking-wider mb-3">
                             Kec. Binjai Utara
                         </p>
                         <p class="text-sm text-slate-600 leading-relaxed">
-                            Jl. Sabit, Kel. Cengkeh Turi, Kec. Binjai Utara, Kota Binjai
+                            Jl. Sabit, Kel. Cengkeh Turi, Kec. Binjai Utara
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Sabit+Kel.+Cengkeh+Turi+Binjai+Utara" target="_blank" class="text-xs font-bold text-slate-500 hover:text-rbq-primary flex items-center gap-1">
-                            <i class="fa-solid fa-map-pin text-orange-500"></i> Buka Maps
+                        <a href="https://maps.google.com/?q=Jl.+Sabit+Kel.+Cengkeh+Turi+Binjai+Utara" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-500 hover:text-rbq-primary flex items-center gap-1 py-1">
+                            <i class="fa-solid fa-location-dot text-orange-500"></i> Maps
                         </a>
-                        <button onclick="pilihCabangDariKartu('Cabang 1 - Tepian Sungai (TS)')" class="text-xs font-extrabold text-rbq-primary hover:underline">
-                            Pilih Cabang Ini &rarr;
+                        <button type="button" onclick="pilihCabangDariKartu('Cabang 1 - Tepian Sungai (TS)')" class="text-xs font-extrabold text-rbq-teal hover:underline py-1">
+                            Pilih Cabang &rarr;
                         </button>
                     </div>
                 </div>
 
                 <!-- Cabang 2: Melinjau (MJ) -->
-                <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-100 hover:shadow-xl transition flex flex-col justify-between relative group">
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-100 hover:shadow-xl transition flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="w-10 h-10 rounded-full bg-rbq-primary text-white font-extrabold flex items-center justify-center shadow">
+                            <span class="w-10 h-10 rounded-full bg-rbq-teal text-white font-extrabold flex items-center justify-center shadow">
                                 2
                             </span>
                             <span class="bg-orange-100 text-orange-700 font-extrabold text-xs px-3 py-1 rounded-full">
@@ -542,28 +583,28 @@
                         <h3 class="text-lg font-extrabold text-slate-900 mb-1">
                             RBQ Khairunnas Melinjau (MJ)
                         </h3>
-                        <p class="text-xs font-bold text-rbq-primary uppercase tracking-wider mb-3">
+                        <p class="text-xs font-bold text-rbq-teal uppercase tracking-wider mb-3">
                             Kec. Binjai Utara
                         </p>
                         <p class="text-sm text-slate-600 leading-relaxed">
-                            Jl. Melinjau Gg. Melinjau 9, Kel. Jati Karya, Kec. Binjai Utara, Kota Binjai
+                            Jl. Melinjau Gg. Melinjau 9, Kel. Jati Karya, Kec. Binjai Utara
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Melinjau+Gg.+Melinjau+9+Jati+Karya+Binjai+Utara" target="_blank" class="text-xs font-bold text-slate-500 hover:text-rbq-primary flex items-center gap-1">
-                            <i class="fa-solid fa-map-pin text-orange-500"></i> Buka Maps
+                        <a href="https://maps.google.com/?q=Jl.+Melinjau+Gg.+Melinjau+9+Kel.+Jati+Karya+Binjai+Utara" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-500 hover:text-rbq-primary flex items-center gap-1 py-1">
+                            <i class="fa-solid fa-location-dot text-orange-500"></i> Maps
                         </a>
-                        <button onclick="pilihCabangDariKartu('Cabang 2 - Melinjau (MJ)')" class="text-xs font-extrabold text-rbq-primary hover:underline">
-                            Pilih Cabang Ini &rarr;
+                        <button type="button" onclick="pilihCabangDariKartu('Cabang 2 - Melinjau (MJ)')" class="text-xs font-extrabold text-rbq-teal hover:underline py-1">
+                            Pilih Cabang &rarr;
                         </button>
                     </div>
                 </div>
 
                 <!-- Cabang 3: Syalica (SY) -->
-                <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-100 hover:shadow-xl transition flex flex-col justify-between relative group">
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-100 hover:shadow-xl transition flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="w-10 h-10 rounded-full bg-rbq-primary text-white font-extrabold flex items-center justify-center shadow">
+                            <span class="w-10 h-10 rounded-full bg-rbq-teal text-white font-extrabold flex items-center justify-center shadow">
                                 3
                             </span>
                             <span class="bg-orange-100 text-orange-700 font-extrabold text-xs px-3 py-1 rounded-full">
@@ -573,28 +614,28 @@
                         <h3 class="text-lg font-extrabold text-slate-900 mb-1">
                             RBQ Khairunnas Syalica (SY)
                         </h3>
-                        <p class="text-xs font-bold text-rbq-primary uppercase tracking-wider mb-3">
+                        <p class="text-xs font-bold text-rbq-teal uppercase tracking-wider mb-3">
                             Kec. Binjai Utara
                         </p>
                         <p class="text-sm text-slate-600 leading-relaxed">
-                            Syalica Residence 3, Jl. M.T. Haryono, Kec. Binjai Utara, Kota Binjai
+                            Syalica Residence 3, Jl. M.T. Haryono, Kec. Binjai Utara
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Syalica+Residence+3+Jl.+M.T.+Haryono+Binjai+Utara" target="_blank" class="text-xs font-bold text-slate-500 hover:text-rbq-primary flex items-center gap-1">
-                            <i class="fa-solid fa-map-pin text-orange-500"></i> Buka Maps
+                        <a href="https://maps.google.com/?q=Syalica+Residence+3+Jl.+M.T.+Haryono+Binjai+Utara" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-500 hover:text-rbq-primary flex items-center gap-1 py-1">
+                            <i class="fa-solid fa-location-dot text-orange-500"></i> Maps
                         </a>
-                        <button onclick="pilihCabangDariKartu('Cabang 3 - Syalica (SY)')" class="text-xs font-extrabold text-rbq-primary hover:underline">
-                            Pilih Cabang Ini &rarr;
+                        <button type="button" onclick="pilihCabangDariKartu('Cabang 3 - Syalica (SY)')" class="text-xs font-extrabold text-rbq-teal hover:underline py-1">
+                            Pilih Cabang &rarr;
                         </button>
                     </div>
                 </div>
 
                 <!-- Cabang 4: Simpang Awas (SA) -->
-                <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-100 hover:shadow-xl transition flex flex-col justify-between relative group">
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-teal-100 hover:shadow-xl transition flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="w-10 h-10 rounded-full bg-rbq-primary text-white font-extrabold flex items-center justify-center shadow">
+                            <span class="w-10 h-10 rounded-full bg-rbq-teal text-white font-extrabold flex items-center justify-center shadow">
                                 4
                             </span>
                             <span class="bg-orange-100 text-orange-700 font-extrabold text-xs px-3 py-1 rounded-full">
@@ -604,19 +645,19 @@
                         <h3 class="text-lg font-extrabold text-slate-900 mb-1">
                             RBQ Khairunnas Simpang Awas (SA)
                         </h3>
-                        <p class="text-xs font-bold text-rbq-primary uppercase tracking-wider mb-3">
+                        <p class="text-xs font-bold text-rbq-teal uppercase tracking-wider mb-3">
                             Kec. Binjai Timur
                         </p>
                         <p class="text-sm text-slate-600 leading-relaxed">
-                            Jl. Tenis, Kel. Timbang Langkat, Kec. Binjai Timur, Kota Binjai
+                            Jl. Tenis, Kel. Timbang Langkat, Kec. Binjai Timur
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Jl.+Tenis+Kel.+Timbang+Langkat+Binjai+Timur" target="_blank" class="text-xs font-bold text-slate-500 hover:text-rbq-primary flex items-center gap-1">
-                            <i class="fa-solid fa-map-pin text-orange-500"></i> Buka Maps
+                        <a href="https://maps.google.com/?q=Jl.+Tenis+Kel.+Timbang+Langkat+Binjai+Timur" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-500 hover:text-rbq-primary flex items-center gap-1 py-1">
+                            <i class="fa-solid fa-location-dot text-orange-500"></i> Maps
                         </a>
-                        <button onclick="pilihCabangDariKartu('Cabang 4 - Simpang Awas (SA)')" class="text-xs font-extrabold text-rbq-primary hover:underline">
-                            Pilih Cabang Ini &rarr;
+                        <button type="button" onclick="pilihCabangDariKartu('Cabang 4 - Simpang Awas (SA)')" class="text-xs font-extrabold text-rbq-teal hover:underline py-1">
+                            Pilih Cabang &rarr;
                         </button>
                     </div>
                 </div>
@@ -626,17 +667,17 @@
     </section>
 
     <!-- SECTION: FORMULIR PENDAFTARAN ONLINE (PPDB) -->
-    <section id="form-pendaftaran" class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="form-pendaftaran" class="py-14 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-white rounded-3xl shadow-2xl border border-teal-100 overflow-hidden">
             
             <!-- Form Header Banner -->
-            <div class="bg-gradient-to-r from-rbq-dark via-rbq-logo to-rbq-primary p-6 sm:p-10 text-white relative overflow-hidden">
-                <div class="relative z-10 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-                    <div class="w-20 h-20 rounded-full bg-white p-1 shadow-xl shrink-0 overflow-hidden ring-2 ring-rbq-gold">
+            <div class="bg-gradient-to-r from-rbq-dark via-rbq-logo to-rbq-teal p-6 sm:p-10 text-white relative">
+                <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                    <div class="w-20 h-20 rounded-full bg-white p-1 shadow-xl shrink-0 overflow-hidden ring-2 ring-rbq-gold flex items-center justify-center">
                         <img src="https://i.ibb.co.com/DDNcpBjV/20260117-114054-0000.png" 
                              alt="Logo RBQ Khairunnas Binjai" 
                              class="w-full h-full object-cover rounded-full"
-                             onerror="this.onerror=null;this.src='https://placehold.co/160x160/2b8696/ffffff?text=RBQ';">
+                             onerror="replaceWithSvgLogo(this)">
                     </div>
                     <div>
                         <span class="inline-block bg-rbq-gold text-slate-900 text-xs font-extrabold px-3 py-1 rounded-lg uppercase tracking-wider mb-2">
@@ -645,8 +686,8 @@
                         <h2 class="text-2xl sm:text-3xl font-extrabold">
                             Pendaftaran Peserta Didik Baru
                         </h2>
-                        <p class="text-teal-50 text-sm sm:text-base mt-1">
-                            Isi data di bawah ini dengan lengkap. Setelah klik kirim, Kartu Bukti Pendaftaran berlogo resmi akan ditampilkan dan langsung terhubung ke WhatsApp Admin Pendaftaran.
+                        <p class="text-teal-50 text-sm mt-1">
+                            Lengkapi data di bawah ini. Kompatibel penuh dengan iPhone (iOS), Android, maupun Laptop.
                         </p>
                     </div>
                 </div>
@@ -661,14 +702,14 @@
                         <i class="fa-solid fa-circle-check text-rbq-primary"></i>
                         <span id="notifPilihanText" class="font-semibold">Program berhasil dipilih!</span>
                     </div>
-                    <button type="button" onclick="document.getElementById('notifPilihan').classList.add('hidden')" class="text-xs text-slate-400 hover:text-slate-600">
+                    <button type="button" onclick="document.getElementById('notifPilihan').classList.add('hidden')" class="text-xs text-slate-400 hover:text-slate-600 p-1">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
 
                 <!-- 1. Data Peserta Didik -->
                 <div>
-                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-rbq-primary border-b border-slate-100 pb-2 mb-4">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-rbq-teal border-b border-slate-100 pb-2 mb-4">
                         1. Identitas Calon Peserta Didik
                     </h3>
                     <div class="grid sm:grid-cols-2 gap-5">
@@ -677,7 +718,7 @@
                                 Nama Lengkap Calon Peserta Didik <span class="text-rose-600">*</span>
                             </label>
                             <input type="text" id="namaPeserta" required placeholder="Contoh: Aisyah Humaira"
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm transition">
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
                         </div>
 
                         <div>
@@ -685,7 +726,7 @@
                                 Usia / Tanggal Lahir <span class="text-rose-600">*</span>
                             </label>
                             <input type="text" id="usiaPeserta" required placeholder="Contoh: 9 Tahun (12 Mei 2017)"
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm transition">
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
                         </div>
 
                         <div>
@@ -693,9 +734,9 @@
                                 Jenis Kelamin <span class="text-rose-600">*</span>
                             </label>
                             <select id="jenisKelamin" required
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm bg-white transition">
+                                class="ios-select w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
                                 <option value="Perempuan">Perempuan (Putri / Muslimah)</option>
-                                <option value="Laki-Laki">Laki-Laki (Putra - Khusus Anak)</option>
+                                <option value="Laki-Laki">Laki-Laki (Putra - Program Anak)</option>
                             </select>
                         </div>
 
@@ -704,7 +745,7 @@
                                 Kategori Peserta <span class="text-rose-600">*</span>
                             </label>
                             <select id="kategoriPeserta" required onchange="toggleWaliLabel()"
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm bg-white transition">
+                                class="ios-select w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
                                 <option value="Anak-Anak">Anak-Anak</option>
                                 <option value="Remaja Putri">Remaja Putri</option>
                                 <option value="Wanita Dewasa / Bunda">Wanita Dewasa / Bunda</option>
@@ -716,22 +757,22 @@
                                 Nama Orang Tua / Wali <span class="text-rose-600">*</span>
                             </label>
                             <input type="text" id="namaWali" required placeholder="Nama Ayah / Bunda"
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm transition">
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
                         </div>
 
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-bold uppercase text-slate-700 mb-2" for="noWa">
                                 Nomor WhatsApp Aktif <span class="text-rose-600">*</span>
                             </label>
-                            <input type="tel" id="noWa" required placeholder="Contoh: 081234567890"
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm transition">
+                            <input type="tel" id="noWa" inputmode="tel" required placeholder="Contoh: 081234567890"
+                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
                         </div>
                     </div>
                 </div>
 
                 <!-- 2. Pilihan Program & Kelas -->
                 <div class="pt-2">
-                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-rbq-primary border-b border-slate-100 pb-2 mb-4">
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-rbq-teal border-b border-slate-100 pb-2 mb-4">
                         2. Pilihan Program & Lokasi Belajar
                     </h3>
                     <div class="grid sm:grid-cols-2 gap-5">
@@ -741,7 +782,7 @@
                                 Program Belajar yang Dipilih <span class="text-rose-600">*</span>
                             </label>
                             <select id="programBelajar" required onchange="updateJenjangDanMetode()"
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm bg-white font-semibold transition">
+                                class="ios-select w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white font-semibold transition">
                                 <option value="Tahsin Tilawah Al-Qur'an Anak">1. Tahsin Tilawah Al-Qur'an Anak</option>
                                 <option value="Tahfizhul Qur'an Anak">2. Tahfizhul Qur'an Anak</option>
                                 <option value="Bahasa Arab (Anak & Muslimah)">3. Bahasa Arab (Anak & Muslimah)</option>
@@ -754,31 +795,29 @@
                                 Jenjang / Level Kelas <span class="text-rose-600">*</span>
                             </label>
                             <select id="jenjangKelas" required
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm bg-white transition">
-                                <!-- Diisi dinamis oleh JS -->
+                                class="ios-select w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
                             </select>
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold uppercase text-slate-700 mb-2" for="metodeBelajar">
-                                Sistem / Metode Belajar <span class="text-rose-600">*</span>
+                                Sistem Belajar (Offline / Online) <span class="text-rose-600">*</span>
                             </label>
                             <select id="metodeBelajar" required onchange="syncLokasiDenganMetode()"
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm bg-white transition">
-                                <!-- Diisi dinamis oleh JS -->
+                                class="ios-select w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
                             </select>
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold uppercase text-slate-700 mb-2" for="lokasiCabang">
-                                Pilihan Lokasi Cabang RBQ <span class="text-rose-600">*</span>
+                                Pilihan Lokasi Cabang Belajar <span class="text-rose-600">*</span>
                             </label>
                             <select id="lokasiCabang" required
-                                class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm bg-white transition">
-                                <option value="Cabang 1 - Tepian Sungai (TS)">1. Cabang Tepian Sungai (TS) - Binjai Utara</option>
-                                <option value="Cabang 2 - Melinjau (MJ)">2. Cabang Melinjau (MJ) - Binjai Utara</option>
-                                <option value="Cabang 3 - Syalica (SY)">3. Cabang Syalica (SY) - Binjai Utara</option>
-                                <option value="Cabang 4 - Simpang Awas (SA)">4. Cabang Simpang Awas (SA) - Binjai Timur</option>
+                                class="ios-select w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
+                                <option value="Cabang 1 - Tepian Sungai (TS)">1. Tepian Sungai (TS) - Binjai Utara</option>
+                                <option value="Cabang 2 - Melinjau (MJ)">2. Melinjau (MJ) - Binjai Utara</option>
+                                <option value="Cabang 3 - Syalica (SY)">3. Syalica (SY) - Binjai Utara</option>
+                                <option value="Cabang 4 - Simpang Awas (SA)">4. Simpang Awas (SA) - Binjai Timur</option>
                                 <option value="Kelas Online (Daring)">Kelas Online (Daring dari Rumah)</option>
                             </select>
                         </div>
@@ -795,8 +834,8 @@
 
                 <!-- 3. Alamat & Catatan -->
                 <div class="pt-2">
-                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-rbq-primary border-b border-slate-100 pb-2 mb-4">
-                        3. Domisili & Catatan Tambahan
+                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-rbq-teal border-b border-slate-100 pb-2 mb-4">
+                        3. Alamat Lengkap & Catatan
                     </h3>
                     <div class="space-y-4">
                         <div>
@@ -804,15 +843,15 @@
                                 Alamat Lengkap Domisili Saat Ini <span class="text-rose-600">*</span>
                             </label>
                             <textarea id="alamatDomisili" rows="2" required placeholder="Contoh: Jl. Perintis Kemerdekaan No. 12, Kel. Cengkeh Turi, Binjai Utara"
-                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm transition"></textarea>
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition"></textarea>
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold uppercase text-slate-700 mb-2" for="catatanTambahan">
                                 Catatan Tambahan / Kemampuan Mengaji Saat Ini (Opsional)
                             </label>
-                            <input type="text" id="catatanTambahan" placeholder="Contoh: Sudah hafal Juz 30 sampai surat Ad-Dhuha / Ingin daftar bersama adik"
-                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-sm transition">
+                            <input type="text" id="catatanTambahan" placeholder="Contoh: Sudah hafal Juz 30 sampai surat Ad-Dhuha"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-rbq-primary focus:ring-2 focus:ring-rbq-primary/20 outline-none text-base bg-white transition">
                         </div>
                     </div>
                 </div>
@@ -820,12 +859,12 @@
                 <!-- Submit Button -->
                 <div class="pt-4">
                     <button type="submit"
-                        class="w-full bg-gradient-to-r from-rbq-primary to-rbq-dark hover:from-rbq-dark hover:to-teal-900 text-white font-extrabold py-4 px-6 rounded-2xl shadow-xl shadow-teal-900/20 hover:shadow-2xl transition-all flex items-center justify-center gap-3 text-base sm:text-lg">
-                        <i class="fa-brands fa-whatsapp text-2xl text-rbq-yellow"></i>
-                        <span>Kirim Formulir Pendaftaran via WhatsApp</span>
+                        class="w-full bg-gradient-to-r from-rbq-teal to-rbq-dark hover:from-rbq-dark hover:to-teal-950 active:scale-[0.99] text-white font-extrabold py-4 px-6 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-3 text-base sm:text-lg">
+                        <i class="fa-brands fa-whatsapp text-2xl text-rbq-gold"></i>
+                        <span>Daftar Sekarang</span>
                     </button>
                     <p class="text-center text-xs text-slate-500 mt-3">
-                        Data Anda aman dan langsung dikirimkan ke Nomor Resmi Admin Pendaftaran RBQ Khairunnas Binjai (0831-1410-1625).
+                        Setelah menekan tombol di atas, Kartu Bukti Pendaftaran akan muncul dan siap dikirim ke WhatsApp Admin Pendaftaran (0831-1410-1625).
                     </p>
                 </div>
 
@@ -833,115 +872,118 @@
         </div>
     </section>
 
-    <!-- MODAL RINGKASAN PENDAFTARAN -->
-    <div id="modalBukti" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-rbq-primary relative animate-fadeIn">
-            <button onclick="tutupModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
+    <!-- MODAL BUKTI PENDAFTARAN (100% iOS Safari Safe - Tanpa window.open blocker) -->
+    <div id="modalBukti" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-rbq-teal relative my-auto">
+            <button type="button" onclick="tutupModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center">
+                <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
-            <div class="flex items-center gap-3.5 mb-4 pb-4 border-b border-slate-100">
-                <div class="w-14 h-14 rounded-full bg-white p-0.5 shadow-md border border-teal-100 shrink-0 overflow-hidden">
+            <div class="flex items-center gap-3.5 mb-4 pb-4 border-b border-slate-100 pr-8">
+                <div class="w-14 h-14 rounded-full bg-white p-0.5 shadow-md border border-teal-100 shrink-0 overflow-hidden flex items-center justify-center">
                     <img src="https://i.ibb.co.com/DDNcpBjV/20260117-114054-0000.png" 
                          alt="Logo RBQ Khairunnas Binjai" 
                          class="w-full h-full object-cover rounded-full"
-                         onerror="this.onerror=null;this.src='https://placehold.co/120x120/2b8696/ffffff?text=RBQ';">
+                         onerror="replaceWithSvgLogo(this)">
                 </div>
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-rbq-logo block">Kartu Bukti Pendaftaran Online</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-rbq-logo block">Bukti Pendaftaran Online</span>
                     <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">PPDB RBQ Khairunnas 2027</h3>
                     <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md inline-block mt-0.5">
-                        <i class="fa-solid fa-circle-check mr-1"></i> Siap Dikirim ke WhatsApp Admin
+                        <i class="fa-solid fa-circle-check mr-1"></i> Data Siap Dikirim ke WhatsApp
                     </span>
                 </div>
             </div>
 
-            <p class="text-xs sm:text-sm text-slate-600 mb-4">
-                Berikut adalah ringkasan data pendaftaran Anda. Klik tombol <strong>"Lanjut Kirim ke WhatsApp Admin"</strong> di bawah untuk menyelesaikan pendaftaran:
+            <p class="text-xs sm:text-sm text-slate-600 mb-3">
+                Silakan tekan tombol hijau <strong>"Buka WhatsApp & Kirim"</strong> di bawah ini untuk mengirimkan formulir ke Admin PPDB:
             </p>
 
             <!-- Ringkasan Text Box -->
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm font-mono text-slate-800 whitespace-pre-line max-h-64 overflow-y-auto" id="ringkasanTeks"></div>
+            <div class="ios-scroll bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm font-mono text-slate-800 whitespace-pre-line max-h-56 overflow-y-auto select-all" id="ringkasanTeks"></div>
 
             <!-- Copy Feedback -->
-            <div id="copyNotif" class="hidden mt-2 text-xs font-bold text-emerald-700 text-center">
-                <i class="fa-solid fa-check mr-1"></i> Teks pendaftaran berhasil disalin!
+            <div id="copyNotif" class="hidden mt-2.5 text-xs font-bold text-emerald-700 bg-emerald-50 py-1.5 px-3 rounded-lg text-center">
+                <i class="fa-solid fa-check mr-1"></i> Data pendaftaran berhasil disalin ke Clipboard!
             </div>
 
-            <div class="mt-6 flex flex-col sm:flex-row gap-3">
-                <button type="button" onclick="salinTeksPendaftaran()" class="sm:w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <!-- Action Buttons (Direct <a> tag for 100% iOS Safari Support) -->
+            <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                <a id="btnKirimWaModal" href="https://wa.me/6283114101625" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-2/3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-extrabold py-4 px-5 rounded-xl text-sm shadow-lg transition flex items-center justify-center gap-2 text-center order-1 sm:order-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Buka WhatsApp & Kirim</span>
+                </a>
+                <button type="button" onclick="salinTeksPendaftaran()"
+                        class="w-full sm:w-1/3 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 order-2 sm:order-1">
                     <i class="fa-regular fa-copy"></i>
                     <span>Salin Data</span>
                 </button>
-                <a id="btnKirimWaModal" href="#" target="_blank" class="sm:w-2/3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-5 rounded-xl text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>Lanjut Kirim ke WhatsApp Admin</span>
-                </a>
             </div>
         </div>
     </div>
 
     <!-- FOOTER & KONTAK RESMI -->
-    <footer id="kontak" class="bg-rbq-dark text-white pt-16 pb-12 border-t-4 border-rbq-yellow">
+    <footer id="kontak" class="bg-rbq-dark text-white pt-14 pb-12 border-t-4 border-rbq-gold">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-teal-800">
                 
                 <!-- Col 1: Brand Info -->
                 <div class="md:col-span-5">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-16 h-16 rounded-full bg-white p-1 shadow-lg shrink-0 overflow-hidden">
+                        <div class="w-16 h-16 rounded-full bg-white p-1 shadow-lg shrink-0 overflow-hidden flex items-center justify-center">
                             <img src="https://i.ibb.co.com/DDNcpBjV/20260117-114054-0000.png" 
                                  alt="Logo RBQ Khairunnas Binjai" 
                                  class="w-full h-full object-cover rounded-full"
-                                 onerror="this.onerror=null;this.src='https://placehold.co/120x120/2b8696/ffffff?text=RBQ';">
+                                 onerror="replaceWithSvgLogo(this)">
                         </div>
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-teal-300 block">Rumah Belajar Al-Qur'an</span>
                             <h3 class="text-xl font-extrabold text-white">RBQ KHAIRUNNAS BINJAI</h3>
                         </div>
                     </div>
-                    <p class="text-teal-100/80 text-sm leading-relaxed mb-5">
-                        Lembaga pendidikan Al-Qur'an & Bahasa Arab untuk Anak, Remaja Putri, dan Wanita Dewasa di Kota Binjai. Membina generasi cinta Al-Qur'an dengan bacaan dan hafalan yang sesuai kaidah tajwid.
+                    <p class="text-teal-100/85 text-sm leading-relaxed mb-5">
+                        "Sebaik-baik kalian adalah orang yang belajar Al-Qur'an dan mengajarkannya." (HR. Bukhari). Mari bergabung bersama keluarga besar RBQ Khairunnas Binjai Periode XI (2027).
                     </p>
                     <div class="inline-flex items-center gap-2 bg-teal-900/80 border border-teal-700 px-3.5 py-2 rounded-xl text-xs text-rbq-yellow font-bold">
                         <i class="fa-regular fa-calendar-days"></i>
-                        <span>PPDB Periode XI (2027): 01 – 30 Desember 2026</span>
+                        <span>Waktu Pendaftaran: 01 – 30 Desember 2026</span>
                     </div>
                 </div>
 
                 <!-- Col 2: Kontak WhatsApp Resmi -->
                 <div class="md:col-span-4">
                     <h4 class="text-sm font-extrabold uppercase tracking-wider text-rbq-yellow mb-4">
-                        Layanan Informasi & Pendaftaran (WhatsApp)
+                        Informasi & Pendaftaran (WhatsApp)
                     </h4>
                     <div class="space-y-3">
-                        <a href="https://wa.me/6283114101625" target="_blank" class="flex items-center justify-between bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
+                        <a href="https://wa.me/6283114101625" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
                             <div class="flex items-center gap-3">
                                 <i class="fa-brands fa-whatsapp text-2xl text-emerald-400"></i>
                                 <div>
-                                    <span class="text-xs text-teal-300 block">Admin Pendaftaran (PPDB)</span>
+                                    <span class="text-xs text-teal-300 block">WhatsApp Pendaftaran</span>
                                     <strong class="text-sm text-white">0831-1410-1625</strong>
                                 </div>
                             </div>
                             <span class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-lg font-bold">Chat</span>
                         </a>
 
-                        <a href="https://wa.me/6281265711035" target="_blank" class="flex items-center justify-between bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
+                        <a href="https://wa.me/6281265711035" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
                             <div class="flex items-center gap-3">
                                 <i class="fa-brands fa-whatsapp text-2xl text-emerald-400"></i>
                                 <div>
-                                    <span class="text-xs text-teal-300 block">Layanan Informasi 1</span>
+                                    <span class="text-xs text-teal-300 block">WhatsApp Informasi 1</span>
                                     <strong class="text-sm text-white">0812-6571-1035</strong>
                                 </div>
                             </div>
                             <span class="text-xs bg-teal-700 text-teal-100 px-2.5 py-1 rounded-lg font-bold">Chat</span>
                         </a>
 
-                        <a href="https://wa.me/6281262179907" target="_blank" class="flex items-center justify-between bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
+                        <a href="https://wa.me/6281262179907" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
                             <div class="flex items-center gap-3">
                                 <i class="fa-brands fa-whatsapp text-2xl text-emerald-400"></i>
                                 <div>
-                                    <span class="text-xs text-teal-300 block">Layanan Informasi 2</span>
+                                    <span class="text-xs text-teal-300 block">WhatsApp Informasi 2</span>
                                     <strong class="text-sm text-white">0812-6217-9907</strong>
                                 </div>
                             </div>
@@ -950,17 +992,17 @@
                     </div>
                 </div>
 
-                <!-- Col 3: Media Sosial & Cabang -->
+                <!-- Col 3: Media Sosial Resmi -->
                 <div class="md:col-span-3">
                     <h4 class="text-sm font-extrabold uppercase tracking-wider text-rbq-yellow mb-4">
                         Media Sosial Resmi
                     </h4>
                     <div class="space-y-3 text-sm">
-                        <a href="https://instagram.com/rbqkhairunnasbinjai" target="_blank" class="flex items-center gap-3 bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
+                        <a href="https://instagram.com/rbqkhairunnasbinjai" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
                             <i class="fa-brands fa-instagram text-xl text-pink-400"></i>
                             <span>@rbqkhairunnasbinjai</span>
                         </a>
-                        <a href="https://facebook.com/search/top?q=Rbq%20Khairunnas%20Binjai" target="_blank" class="flex items-center gap-3 bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
+                        <a href="https://facebook.com/search/top?q=Rbq%20Khairunnas%20Binjai" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 bg-teal-900/60 hover:bg-teal-800 border border-teal-700/80 p-3.5 rounded-2xl transition">
                             <i class="fa-brands fa-facebook text-xl text-blue-400"></i>
                             <span>Rbq Khairunnas Binjai</span>
                         </a>
@@ -970,15 +1012,26 @@
             </div>
 
             <div class="pt-8 text-center text-xs text-teal-300/70 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p>&copy; 2026–2027 Rumah Belajar Al-Qur'an (RBQ) Khairunnas Binjai. Hak Cipta Dilindungi.</p>
-                <p>Periode XI (2027) • Kota Binjai, Sumatera Utara</p>
+                <p>&copy; 2026–2027 Rumah Belajar Al-Qur'an (RBQ) Khairunnas Binjai.</p>
+                <p>PPDB Periode XI (2027) • Kota Binjai, Sumatera Utara</p>
             </div>
         </div>
     </footer>
 
-    <!-- JAVASCRIPT LOGIC -->
+    <!-- JAVASCRIPT LOGIC (100% iOS Safari Compatible) -->
     <script>
-        // Data Konfigurasi Program sesuai Brosur Resmi
+        // Fallback ke Logo Vektor SVG Resmi jika domain gambar eksternal gagal dimuat di iOS
+        function replaceWithSvgLogo(imgElement) {
+            const template = document.getElementById('rbq-svg-fallback');
+            if (template && imgElement && imgElement.parentNode) {
+                const clone = template.content.cloneNode(true);
+                const parent = imgElement.parentNode;
+                parent.innerHTML = '';
+                parent.appendChild(clone);
+            }
+        }
+
+        // Data Konfigurasi 4 Program sesuai Brosur Resmi
         const dataProgram = {
             "Tahsin Tilawah Al-Qur'an Anak": {
                 jenjang: [
@@ -987,42 +1040,41 @@
                     "Level 3 (Mampu membaca Al-Qur'an walaupun terbata-bata)"
                 ],
                 metode: ["Offline (Tatap Muka di Cabang)"],
-                jadwal: "Hari Belajar: Selasa, Kamis & Sabtu | Waktu: 15.00 – 18.00 WIB (Kelas Offline)"
+                jadwal: "Hari Belajar: Selasa, Kamis dan Sabtu | Waktu: 15.00–18.00 WIB"
             },
             "Tahfizhul Qur'an Anak": {
                 jenjang: [
                     "Level 1 (Wajib hafal QS. Al-Lahab sampai An-Nas)",
-                    "Level 2 (Wajib hafal QS. Al-Ma'un sampai An-Nashr)",
+                    "Level 2 (Wajib hafal QS. Al-Maun sampai An-Nashr)",
                     "Level 3 (Wajib hafal QS. Al-Humazah)"
                 ],
                 metode: ["Offline (Tatap Muka di Cabang)"],
-                jadwal: "Hari Belajar: Senin, Rabu & Jumat | Waktu: 15.00 – 18.00 WIB (Kelas Offline)"
+                jadwal: "Hari Belajar: Senin, Rabu dan Jumat | Waktu: 15.00–18.00 WIB"
             },
             "Bahasa Arab (Anak & Muslimah)": {
                 jenjang: [
-                    "Kelas Anak (Usia 6–15 tahun)",
-                    "Kelas Muslimah (Minimal berusia 16 tahun)"
+                    "Anak (Usia 6–15 tahun)",
+                    "Muslimah (Minimal berusia 16 tahun)"
                 ],
                 metode: [
-                    "Offline (Tatap Muka di Cabang Simpang Awas)",
+                    "Offline (RBQ Khairunnas Simpang Awas)",
                     "Online (Kelas Daring)"
                 ],
-                jadwal: "Hari Belajar: Senin & Rabu | Waktu: 16.30 – 18.00 WIB | Lokasi Offline: RBQ Khairunnas Simpang Awas (Tersedia Offline & Online)"
+                jadwal: "Hari Belajar: Senin dan Rabu | Waktu: 16.30–18.00 WIB | Lokasi Offline: RBQ Khairunnas Simpang Awas (Tersedia Kelas Offline & Online)"
             },
             "Tahsin Tilawah Al-Qur'an Dewasa": {
                 jenjang: [
                     "Tahsin Remaja Putri",
-                    "Tahsin Wanita Dewasa (Bunda)"
+                    "Tahsin Wanita Dewasa"
                 ],
                 metode: [
                     "Offline (Tatap Muka di Cabang)",
                     "Online (Kelas Daring)"
                 ],
-                jadwal: "Program Khusus Remaja Putri & Wanita Dewasa (Tersedia Kelas Offline & Online)"
+                jadwal: "Program Kelas: Tahsin Remaja Putri & Tahsin Wanita Dewasa (Tersedia Kelas Offline & Online)"
             }
         };
 
-        // Update dropdown Jenjang & Metode saat Program berubah
         function updateJenjangDanMetode() {
             const programSelect = document.getElementById('programBelajar');
             const jenjangSelect = document.getElementById('jenjangKelas');
@@ -1032,35 +1084,32 @@
 
             const selectedProgram = programSelect.value;
             const config = dataProgram[selectedProgram];
+            if (!config) return;
 
-            // Isi ulang dropdown Jenjang
             jenjangSelect.innerHTML = '';
-            config.jenjang.forEach(item => {
+            config.jenjang.forEach(function(item) {
                 const opt = document.createElement('option');
                 opt.value = item;
                 opt.textContent = item;
                 jenjangSelect.appendChild(opt);
             });
 
-            // Isi ulang dropdown Metode
             metodeSelect.innerHTML = '';
-            config.metode.forEach(item => {
+            config.metode.forEach(function(item) {
                 const opt = document.createElement('option');
                 opt.value = item;
                 opt.textContent = item;
                 metodeSelect.appendChild(opt);
             });
 
-            // Update info jadwal
             infoJadwalText.textContent = config.jadwal;
 
-            // Otomatis sesuaikan kategori peserta bila memilih Tahsin Dewasa
             if (selectedProgram === "Tahsin Tilawah Al-Qur'an Dewasa") {
                 if (kategoriSelect.value === "Anak-Anak") {
                     kategoriSelect.value = "Wanita Dewasa / Bunda";
                     toggleWaliLabel();
                 }
-            } else if (selectedProgram.includes("Anak") && !selectedProgram.includes("Muslimah")) {
+            } else if (selectedProgram.indexOf("Anak") !== -1 && selectedProgram.indexOf("Muslimah") === -1) {
                 kategoriSelect.value = "Anak-Anak";
                 toggleWaliLabel();
             }
@@ -1068,31 +1117,29 @@
             syncLokasiDenganMetode();
         }
 
-        // Sinkronisasi Lokasi Cabang apabila memilih Bahasa Arab Offline atau Kelas Online
         function syncLokasiDenganMetode() {
             const program = document.getElementById('programBelajar').value;
             const metode = document.getElementById('metodeBelajar').value;
             const lokasiSelect = document.getElementById('lokasiCabang');
 
-            if (metode.includes("Online")) {
+            if (metode.indexOf("Online") !== -1) {
                 lokasiSelect.value = "Kelas Online (Daring)";
-            } else if (program === "Bahasa Arab (Anak & Muslimah)" && metode.includes("Offline")) {
+            } else if (program === "Bahasa Arab (Anak & Muslimah)" && metode.indexOf("Offline") !== -1) {
                 lokasiSelect.value = "Cabang 4 - Simpang Awas (SA)";
             } else if (lokasiSelect.value === "Kelas Online (Daring)") {
                 lokasiSelect.value = "Cabang 1 - Tepian Sungai (TS)";
             }
         }
 
-        // Ubah label Nama Orang Tua / Wali jika peserta dewasa
         function toggleWaliLabel() {
             const kategori = document.getElementById('kategoriPeserta').value;
             const labelWali = document.getElementById('labelWali');
             const inputWali = document.getElementById('namaWali');
 
-            if (kategori === "Wanita Dewasa / Bunda") {
-                labelWali.innerHTML = 'Nama Suami / Wali (Opsional)';
+            if (kategori === "Wanita Dewasa / Bunda" || kategori === "Remaja Putri") {
+                labelWali.innerHTML = 'Nama Orang Tua / Suami / Wali (Opsional)';
                 inputWali.required = false;
-                inputWali.placeholder = "Boleh dikosongkan / diisi nama wali";
+                inputWali.placeholder = "Opsional (boleh dikosongkan)";
             } else {
                 labelWali.innerHTML = 'Nama Orang Tua / Wali <span class="text-rose-600">*</span>';
                 inputWali.required = true;
@@ -1100,7 +1147,13 @@
             }
         }
 
-        // Fungsi saat tombol pada kartu program diklik
+        function scrollKeForm() {
+            const formEl = document.getElementById('form-pendaftaran');
+            if (formEl) {
+                formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
         function pilihProgramDariKartu(namaProgram) {
             const programSelect = document.getElementById('programBelajar');
             programSelect.value = namaProgram;
@@ -1108,76 +1161,71 @@
 
             const notif = document.getElementById('notifPilihan');
             const notifText = document.getElementById('notifPilihanText');
-            notifText.textContent = `Program "${namaProgram}" telah dipilih. Silakan lengkapi data di bawah ini.`;
+            notifText.textContent = 'Program "' + namaProgram + '" dipilih. Silakan lengkapi formulir di bawah ini.';
             notif.classList.remove('hidden');
 
-            document.getElementById('form-pendaftaran').scrollIntoView({ behavior: 'smooth' });
+            scrollKeForm();
         }
 
-        // Fungsi saat tombol pada kartu cabang diklik
         function pilihCabangDariKartu(namaCabang) {
             const lokasiSelect = document.getElementById('lokasiCabang');
             lokasiSelect.value = namaCabang;
 
             const notif = document.getElementById('notifPilihan');
             const notifText = document.getElementById('notifPilihanText');
-            notifText.textContent = `Lokasi "${namaCabang}" telah dipilih pada formulir.`;
+            notifText.textContent = 'Lokasi "' + namaCabang + '" dipilih pada formulir.';
             notif.classList.remove('hidden');
 
-            document.getElementById('form-pendaftaran').scrollIntoView({ behavior: 'smooth' });
+            scrollKeForm();
         }
 
-        // Handle Submit Formulir PPDB
-        let teksPendaftaranGlobal = "";
+        var teksPendaftaranGlobal = "";
 
         function handleFormSubmit(e) {
             e.preventDefault();
 
-            const nama = document.getElementById('namaPeserta').value.trim();
-            const usia = document.getElementById('usiaPeserta').value.trim();
-            const jk = document.getElementById('jenisKelamin').value;
-            const kategori = document.getElementById('kategoriPeserta').value;
-            const wali = document.getElementById('namaWali').value.trim() || "-";
-            const wa = document.getElementById('noWa').value.trim();
-            const program = document.getElementById('programBelajar').value;
-            const jenjang = document.getElementById('jenjangKelas').value;
-            const metode = document.getElementById('metodeBelajar').value;
-            const lokasi = document.getElementById('lokasiCabang').value;
-            const alamat = document.getElementById('alamatDomisili').value.trim();
-            const catatan = document.getElementById('catatanTambahan').value.trim() || "-";
+            var nama = document.getElementById('namaPeserta').value.trim();
+            var usia = document.getElementById('usiaPeserta').value.trim();
+            var jk = document.getElementById('jenisKelamin').value;
+            var kategori = document.getElementById('kategoriPeserta').value;
+            var wali = document.getElementById('namaWali').value.trim() || "-";
+            var wa = document.getElementById('noWa').value.trim();
+            var program = document.getElementById('programBelajar').value;
+            var jenjang = document.getElementById('jenjangKelas').value;
+            var metode = document.getElementById('metodeBelajar').value;
+            var lokasi = document.getElementById('lokasiCabang').value;
+            var alamat = document.getElementById('alamatDomisili').value.trim();
+            var catatan = document.getElementById('catatanTambahan').value.trim() || "-";
 
-            // Format Pesan WhatsApp yang rapi
-            const pesanWA = 
-`Assalamu'alaikum Warahmatullahi Wabarakatuh,
-Admin PPDB *RBQ Khairunnas Binjai*, saya ingin mendaftarkan calon peserta didik baru untuk *Periode XI (2027)* dengan rincian berikut:
-
-📋 *DATA CALON PESERTA DIDIK*
-• *Nama Lengkap:* ${nama}
-• *Usia / Tgl Lahir:* ${usia}
-• *Jenis Kelamin:* ${jk}
-• *Kategori:* ${kategori}
-• *Nama Orang Tua/Wali:* ${wali}
-• *No. WhatsApp:* ${wa}
-
-📚 *PILIHAN PROGRAM BELAJAR*
-• *Program:* ${program}
-• *Jenjang/Kelas:* ${jenjang}
-• *Metode Belajar:* ${metode}
-• *Lokasi Cabang:* ${lokasi}
-
-📍 *DOMISILI & CATATAN*
-• *Alamat Lengkap:* ${alamat}
-• *Catatan Tambahan:* ${catatan}
-
-Mohon informasi selanjutnya mengenai tahapan pendaftaran. Syukran Jazakumullahu Khairan.`;
+            var pesanWA = 
+"Assalamu'alaikum Warahmatullahi Wabarakatuh,\n" +
+"Admin PPDB *RBQ Khairunnas Binjai*, saya ingin mendaftarkan calon peserta didik baru *Periode XI (2027)* dengan rincian berikut:\n\n" +
+"📋 *DATA CALON PESERTA DIDIK*\n" +
+"• *Nama Lengkap:* " + nama + "\n" +
+"• *Usia / Tgl Lahir:* " + usia + "\n" +
+"• *Jenis Kelamin:* " + jk + "\n" +
+"• *Kategori:* " + kategori + "\n" +
+"• *Nama Orang Tua/Wali:* " + wali + "\n" +
+"• *No. WhatsApp:* " + wa + "\n\n" +
+"📚 *PILIHAN PROGRAM BELAJAR*\n" +
+"• *Program:* " + program + "\n" +
+"• *Jenjang/Kelas:* " + jenjang + "\n" +
+"• *Sistem Belajar:* " + metode + "\n" +
+"• *Lokasi Cabang:* " + lokasi + "\n\n" +
+"📍 *ALAMAT & CATATAN*\n" +
+"• *Alamat Lengkap:* " + alamat + "\n" +
+"• *Catatan Tambahan:* " + catatan + "\n\n" +
+"Mohon informasi selanjutnya mengenai pendaftaran. Syukran Jazakumullahu Khairan.";
 
             teksPendaftaranGlobal = pesanWA;
 
-            // Tampilkan di Modal
             document.getElementById('ringkasanTeks').textContent = pesanWA;
-            const encodedPesan = encodeURIComponent(pesanWA);
-            const urlWA = `https://wa.me/6283114101625?text=${encodedPesan}`;
-            document.getElementById('btnKirimWaModal').href = urlWA;
+            var encodedPesan = encodeURIComponent(pesanWA);
+            var urlWA = "https://wa.me/6283114101625?text=" + encodedPesan;
+            
+            // Set href pada tag <a> langsung agar Safari iOS membuka aplikasi WhatsApp tanpa terblokir pop-up blocker
+            var btnWa = document.getElementById('btnKirimWaModal');
+            btnWa.setAttribute('href', urlWA);
 
             document.getElementById('copyNotif').classList.add('hidden');
             document.getElementById('modalBukti').classList.remove('hidden');
@@ -1187,20 +1235,50 @@ Mohon informasi selanjutnya mengenai tahapan pendaftaran. Syukran Jazakumullahu 
             document.getElementById('modalBukti').classList.add('hidden');
         }
 
+        // Fungsi Salin Teks yang kompatibel dengan Safari iOS & iFrame
         function salinTeksPendaftaran() {
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = teksPendaftaranGlobal;
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextArea);
+            var copyNotif = document.getElementById('copyNotif');
 
-            const copyNotif = document.getElementById('copyNotif');
-            copyNotif.classList.remove('hidden');
+            function fallbackCopy() {
+                var tempTextArea = document.createElement('textarea');
+                tempTextArea.value = teksPendaftaranGlobal;
+                tempTextArea.setAttribute('readonly', '');
+                tempTextArea.style.position = 'fixed';
+                tempTextArea.style.top = '0';
+                tempTextArea.style.left = '0';
+                tempTextArea.style.opacity = '0';
+                document.body.appendChild(tempTextArea);
+                
+                // Khusus iOS Safari selection range
+                var range = document.createRange();
+                range.selectNodeContents(tempTextArea);
+                var selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                tempTextArea.setSelectionRange(0, 999999);
+
+                try {
+                    document.execCommand('copy');
+                    copyNotif.classList.remove('hidden');
+                } catch (err) {
+                    copyNotif.classList.remove('hidden');
+                }
+                document.body.removeChild(tempTextArea);
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(teksPendaftaranGlobal).then(function() {
+                    copyNotif.classList.remove('hidden');
+                }).catch(function() {
+                    fallbackCopy();
+                });
+            } else {
+                fallbackCopy();
+            }
         }
 
-        // Inisialisasi saat halaman dimuat
-        window.addEventListener('DOMContentLoaded', () => {
+        // Inisialisasi saat halaman selesai dimuat
+        document.addEventListener('DOMContentLoaded', function() {
             updateJenjangDanMetode();
         });
     </script>
